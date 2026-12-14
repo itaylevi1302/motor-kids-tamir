@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>תמיר נעים | Motor Kids</title>
+  <meta name="description" content="תמיר נעים | Motor Kids - רכבים חשמליים וכלי שטח. POWER. PERFORMANCE. ELECTRIC.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph (WhatsApp / Facebook / LinkedIn preview).
+       Replace YOUR-SITE-URL with the final GitHub Pages address. -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="he_IL">
+  <meta property="og:site_name" content="Motor Kids">
+  <meta property="og:title" content="תמיר נעים | Motor Kids">
+  <meta property="og:description" content="רכבים חשמליים וכלי שטח · POWER. PERFORMANCE. ELECTRIC.">
+  <meta property="og:url" content="https://itaylevi1302.github.io/motor-kids-tamir/">
+  <meta property="og:image" content="https://motor-kids.co.il/api/media/file/WhatsApp-Image-2026-01-01-at-14.04.18-768x576.jpg">
+  <meta property="og:image:width" content="768">
+  <meta property="og:image:height" content="576">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="https://motor-kids.co.il/logo.png">
+  <link rel="apple-touch-icon" href="https://motor-kids.co.il/logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://motor-kids.co.il">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+  <a class="skip" href="#actions">דילוג לפעולות מהירות</a>
+
+  <!-- Ignition intro (short, skippable, off for reduced motion) -->
+  <div class="ignite" id="ignite" aria-hidden="true">
+    <div class="ignite__core">
+      <span class="ignite__label">SYSTEM CHECK</span>
+      <div class="ignite__bar"><i></i></div>
+      <span class="ignite__ready">READY</span>
+    </div>
+  </div>
+
+  <!-- Ambient electric traces -->
+  <svg class="traces" aria-hidden="true" viewBox="0 0 400 900" preserveAspectRatio="none">
+    <path d="M0 160 H120 L150 190 H400" />
+    <path d="M400 420 H300 L270 450 H0" />
+    <path d="M0 720 H90 L120 690 H400" />
+  </svg>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <div class="hero__media" data-parallax>
+        <img id="heroImg" alt="" decoding="async" fetchpriority="high">
+      </div>
+      <div class="hero__grade"></div>
+      <div class="hero__led" aria-hidden="true"><span></span><span></span></div>
+
+      <div class="hero__top reveal-intro" style="--d:.05s">
+        <img class="brand-logo" id="brandLogo" alt="Motor Kids" width="44" height="44">
+        <span class="brand-word" id="brandWord">MOTOR KIDS</span>
+        <span class="hero__live"><i></i>ELECTRIC</span>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow reveal-intro" style="--d:.15s" id="subline"></p>
+        <h1 class="name">
+          <span class="name__he" id="nameHe"></span>
+          <span class="name__en" id="nameEn"></span>
+        </h1>
+        <p class="role reveal-intro" style="--d:.9s" id="role"></p>
+        <p class="slogan reveal-intro" style="--d:1.05s" id="slogan"></p>
+      </div>
+
+      <a class="hero__scroll reveal-intro" style="--d:1.2s" href="#card" aria-label="גלילה לכרטיס">
+        <svg class="i"><use href="#i-chevron-down"/></svg>
+      </a>
+    </header>
+
+    <!-- CENTRAL CARD + QUICK ACTIONS -->
+    <section class="card-wrap" id="card" aria-label="כרטיס ביקור">
+      <div class="card" id="tiltCard">
+        <div class="card__sheen" aria-hidden="true"></div>
+        <div class="card__head">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <div class="card__id">
+            <strong id="cardName"></strong>
+            <span id="cardRole"></span>
+          </div>
+          <span class="card__chip" aria-hidden="true">
+            <svg class="i"><use href="#i-zap"/></svg>
+          </span>
+        </div>
+
+        <div class="card__meta" id="cardMeta"></div>
+
+        <nav class="actions" id="actions" aria-label="פעולות מהירות"></nav>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section" id="range" aria-labelledby="rangeTitle">
+      <div class="section__head reveal">
+        <span class="section__idx">02</span>
+        <h2 id="rangeTitle">תחומי פעילות</h2>
+        <span class="section__en">THE LINE-UP</span>
+      </div>
+      <div class="range" id="rangeList"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about" aria-labelledby="aboutTitle">
+      <div class="section__head reveal">
+        <span class="section__idx">03</span>
+        <h2 id="aboutTitle">אודות</h2>
+        <span class="section__en">ABOUT</span>
+      </div>
+      <div class="about__body reveal">
+        <h3 id="aboutHead"></h3>
+        <p id="aboutText"></p>
+        <div class="about__spec" aria-hidden="true">
+          <span>POWER</span><i></i><span>PERFORMANCE</span><i></i><span>ELECTRIC</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img class="footer__logo" id="footLogo" alt="Motor Kids" width="40" height="40">
+    <a class="footer__site" id="footSite"></a>
+    <div class="footer__contact" id="footContact"></div>
+    <p class="footer__copy" id="footCopy"></p>
+  </footer>
+
+  <!-- QR dialog -->
+  <dialog class="sheet" id="qrSheet" aria-labelledby="qrTitle">
+    <div class="sheet__inner">
+      <button class="sheet__close" type="button" data-close aria-label="סגירה">
+        <svg class="i"><use href="#i-x"/></svg>
+      </button>
+      <p class="eyebrow">SCAN TO CONNECT</p>
+      <h2 id="qrTitle">סריקת כרטיס הביקור</h2>
+      <div class="qr" id="qrBox" role="img" aria-label="קוד QR לכרטיס הביקור"></div>
+      <p class="sheet__url" id="qrUrl" dir="ltr"></p>
+      <button class="btn-line" type="button" id="qrCopy">
+        <svg class="i"><use href="#i-copy"/></svg><span>העתקת קישור</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <svg id="sprite" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/qrcode.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
