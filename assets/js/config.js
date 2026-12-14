@@ -43,6 +43,8 @@ window.CARD_CONFIG = {
     phone: "972533007881",
     phoneDisplay: "053-300-7881",
     useAsFallback: true,
+    // Pre-filled WhatsApp message. Leave "" for an empty chat.
+    whatsappMessage: "היי, דיברתי עם תמיר ואשמח לקבל פרטים נוספים",
     address: "קהילת ציון 36, עפולה",
     hours: "א'-ה' 9:00-21:00 · ו' 9:00-15:00"
   },

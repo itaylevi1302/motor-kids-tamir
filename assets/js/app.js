@@ -140,7 +140,7 @@
   /* ---------- quick actions ---------- */
   var actions = [];
   if (callNum) actions.push({ id: "call", cls: "action--primary", icon: "phone", label: "התקשרו עכשיו", code: "CALL", href: "tel:+" + callNum, go: true });
-  if (waNum) actions.push({ id: "wa", cls: "action--wa", icon: "message-circle", label: "WhatsApp", code: "MESSAGE", href: "https://wa.me/" + waNum, ext: true });
+  if (waNum) actions.push({ id: "wa", cls: "action--wa", icon: "message-circle", label: "WhatsApp", code: "MESSAGE", href: "https://wa.me/" + waNum + (has(CO.whatsappMessage) ? "?text=" + encodeURIComponent(CO.whatsappMessage) : ""), ext: true });
   if (has(P.email)) actions.push({ id: "mail", icon: "mail", label: "שליחת מייל", code: "EMAIL", href: "mailto:" + P.email });
   if (has(P.nameHe) || has(P.nameEn)) actions.push({ id: "vcf", icon: "user-plus", label: "שמירת איש קשר", code: "SAVE CONTACT", btn: true });
   if (has(CO.website)) actions.push({ id: "site", icon: "globe", label: "אתר החברה", code: "WEBSITE", href: CO.website, ext: true });
