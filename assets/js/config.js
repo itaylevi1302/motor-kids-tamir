@@ -50,8 +50,8 @@ window.CARD_CONFIG = {
     text: "מגוון פתרונות בתחום הרכבים החשמליים וכלי השטח, עם דגש על התאמת הכלי לצורכי הלקוח, איכות ושירות אישי."
   },
 
-  // Cinematic hero background (electric off-road vehicle).
-  heroImage: "https://motor-kids.co.il/api/media/file/WhatsApp-Image-2026-01-01-at-14.04.18-768x576.jpg",
+  // Hero background: Motor Kids store photo.
+  heroImage: "assets/img/hero-store.jpg",
 
   // Brand colors (taken from motor-kids.co.il).
   colors: {
