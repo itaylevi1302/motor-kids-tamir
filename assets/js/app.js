@@ -29,7 +29,8 @@
   }
   function pageUrl() {
     if (has(C.shareUrl)) return C.shareUrl;
-    return location.href.split("#")[0];
+    // canonical address: no query string or hash (keeps the QR clean)
+    return location.origin + location.pathname;
   }
   // Israeli local display: 9725XXXXXXXX -> 05X-XXX-XXXX
   function displayPhone(intl) {
