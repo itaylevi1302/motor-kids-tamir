@@ -8,7 +8,9 @@
   var C = window.CARD_CONFIG || {};
   var P = C.person || {};
   var CO = C.company || {};
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    document.documentElement.classList.contains("a11y-still");
+  function isStill() { return document.documentElement.classList.contains("a11y-still"); }
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- helpers ---------- */
@@ -62,10 +64,11 @@
   })();
 
   /* ---------- resolved contact ---------- */
-  var fallback = CO.useAsFallback !== false;
-  var callNum = has(P.phone) ? digits(P.phone) : (fallback && has(CO.phone) ? digits(CO.phone) : "");
-  var waNum = has(P.whatsapp) ? digits(P.whatsapp) : (has(P.phone) ? digits(P.phone) : (fallback && has(CO.phone) ? digits(CO.phone) : ""));
-  var usingCompanyLine = !has(P.phone) && callNum !== "";
+  // Call + WhatsApp always go to the store line.
+  // Tamir's own mobile (person.phone) is used only in "Save contact".
+  var callNum = has(CO.phone) ? digits(CO.phone) : "";
+  var waNum = callNum;
+  var usingCompanyLine = callNum !== "";
 
   /* ---------- images with graceful fallback ---------- */
   function setImg(img, src, onFail) {
@@ -262,8 +265,6 @@
     if (has(CO.name)) lines.push("ORG;CHARSET=UTF-8:" + vEsc(CO.name));
     if (has(P.title)) lines.push("TITLE;CHARSET=UTF-8:" + vEsc(P.title));
     if (has(P.phone)) lines.push("TEL;TYPE=CELL,VOICE:+" + digits(P.phone));
-    else if (usingCompanyLine) lines.push("TEL;TYPE=WORK,VOICE:+" + callNum);
-    if (has(P.whatsapp) && digits(P.whatsapp) !== digits(P.phone)) lines.push("TEL;TYPE=CELL:+" + digits(P.whatsapp));
     if (has(P.email)) lines.push("EMAIL;TYPE=INTERNET,WORK:" + P.email);
     if (has(CO.website)) lines.push("URL:" + CO.website);
     if (has(CO.address)) lines.push("ADR;TYPE=WORK;CHARSET=UTF-8:;;" + vEsc(CO.address) + ";;;;");
@@ -345,6 +346,7 @@
   if (finePointer && !reduceMotion) {
     var raf = 0;
     card.addEventListener("pointermove", function (e) {
+      if (isStill()) return;
       var r = card.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width;
       var y = (e.clientY - r.top) / r.height;
@@ -377,7 +379,7 @@
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
-        var y = window.scrollY;
+        var y = isStill() ? 0 : window.scrollY;
         if (y < heroH) media.style.transform = "translate3d(0," + (y * 0.28).toFixed(1) + "px,0)";
         ticking = false;
       });

@@ -22,9 +22,9 @@ window.CARD_CONFIG = {
     title: "",
     // Professional description shown in the hero.
     tagline: "רכבים חשמליים וכלי שטח",
-    // Tamir's direct numbers - NOT provided yet. Fill in.
+    // Tamir's own mobile. Used ONLY in "Save contact" (vCard).
+    // Calls and WhatsApp on the card always go to the store line below.
     phone: "",
-    whatsapp: "",
     email: "",
     // Profile photo (optional). Leave "" to hide.
     photo: ""
@@ -37,12 +37,9 @@ window.CARD_CONFIG = {
     website: "https://motor-kids.co.il/",
     catalog: "https://motor-kids.co.il/products/",
     logo: "https://motor-kids.co.il/logo.png",
-    // Public store line from motor-kids.co.il. Used for Call/WhatsApp
-    // ONLY while person.phone / person.whatsapp are empty.
-    // Set useAsFallback to false to hide those buttons instead.
+    // Store line from motor-kids.co.il. Used for Call + WhatsApp buttons.
     phone: "972533007881",
     phoneDisplay: "053-300-7881",
-    useAsFallback: true,
     // Pre-filled WhatsApp message. Leave "" for an empty chat.
     whatsappMessage: "היי, דיברתי עם תמיר ואשמח לקבל פרטים נוספים",
     address: "קהילת ציון 36, עפולה",
