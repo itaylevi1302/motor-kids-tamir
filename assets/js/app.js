@@ -64,8 +64,7 @@
   })();
 
   /* ---------- resolved contact ---------- */
-  // Call + WhatsApp always go to the store line.
-  // Tamir's own mobile (person.phone) is used only in "Save contact".
+  // Call, WhatsApp and "Save contact" all use the store line.
   var callNum = has(CO.phone) ? digits(CO.phone) : "";
   var waNum = callNum;
   var usingCompanyLine = callNum !== "";
@@ -264,7 +263,7 @@
     if (has(P.nameHe) && has(P.nameEn)) lines.push("NICKNAME;CHARSET=UTF-8:" + vEsc(P.nameEn));
     if (has(CO.name)) lines.push("ORG;CHARSET=UTF-8:" + vEsc(CO.name));
     if (has(P.title)) lines.push("TITLE;CHARSET=UTF-8:" + vEsc(P.title));
-    if (has(P.phone)) lines.push("TEL;TYPE=CELL,VOICE:+" + digits(P.phone));
+    if (callNum) lines.push("TEL;TYPE=WORK,VOICE:+" + callNum);
     if (has(P.email)) lines.push("EMAIL;TYPE=INTERNET,WORK:" + P.email);
     if (has(CO.website)) lines.push("URL:" + CO.website);
     if (has(CO.address)) lines.push("ADR;TYPE=WORK;CHARSET=UTF-8:;;" + vEsc(CO.address) + ";;;;");
