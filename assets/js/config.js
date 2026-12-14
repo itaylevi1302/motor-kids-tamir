@@ -101,6 +101,9 @@ window.CARD_CONFIG = {
   ],
 
   // Leave "" to use the current page address (recommended).
+  // Image shown in the middle of the QR code. Leave "" for a plain QR.
+  qrImage: "assets/img/qr-tamir.jpg",
+
   shareUrl: "",
   shareText: "כרטיס הביקור הדיגיטלי של תמיר נעים | Motor Kids"
 };

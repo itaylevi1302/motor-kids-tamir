@@ -299,10 +299,12 @@
   var qrBuilt = false;
   function openQR() {
     if (!qrBuilt && typeof window.qrcode === "function") {
-      var qr = window.qrcode(0, "M");
+      // "H" error correction keeps the code scannable with an image in the middle
+      var qr = window.qrcode(0, has(C.qrImage) ? "H" : "M");
       qr.addData(pageUrl());
       qr.make();
-      $("qrBox").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+      $("qrBox").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true }) +
+        (has(C.qrImage) ? '<img class="qr__logo" src="' + esc(C.qrImage) + '" alt="" width="240" height="240">' : "");
       $("qrUrl").textContent = pageUrl().replace(/^https?:\/\//, "");
       qrBuilt = true;
     }

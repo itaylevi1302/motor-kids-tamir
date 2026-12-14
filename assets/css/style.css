@@ -512,7 +512,14 @@ body.is-ready .action { opacity: 1; translate: 0 0; transition: opacity .7s var(
   border-radius: 16px; background: #fff;
   box-shadow: 0 0 0 1px rgba(var(--accent-rgb), .5), 0 0 40px -6px rgba(var(--accent-rgb), .35);
 }
+.qr { position: relative; }
 .qr svg { width: 100%; height: 100%; display: block; }
+.qr__logo {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  width: 24%; height: 24%; object-fit: cover;
+  border: 4px solid #fff; border-radius: 12px; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08);
+}
 .sheet__url { margin: 16px 0 14px; font-size: 13px; color: var(--muted); word-break: break-all; letter-spacing: .04em; }
 .btn-line {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
